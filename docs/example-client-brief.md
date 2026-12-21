@@ -47,3 +47,13 @@ For this example, a sensible output would contain:
 7. Channel readiness and the exact missing website or account information.
 
 The assistant should not invent a target cost per qualified lead, rank competitors without sources, assume a connection is active or treat the planning budget as launch approval. It can draft useful materials while those gaps are resolved.
+
+## Example first deliverable
+
+**Start with a quote request that can be reconciled to an order.** Use product marketing for the customer promise, revenue operations for the handoff and conversion tracking for the success event. Defer media buying until the owner can reconcile a test inquiry to the order record.
+
+> Tell us what you’re planning for your home office. Send the approximate width and depth, the delivery area and whether you need a desk or shelves. We’ll use those details to prepare your quote.
+
+> عم تجهّز مكتبك بالبيت؟ ابعتلنا العرض والعمق التقريبيّين، ومنطقة التوصيل، وخبّرنا إذا بدّك مكتب أو رفوف، لنحضّرلك عرض سعر.
+
+Count one distinct qualified request when the item, dimensions and eligible delivery area are known. Confirm this working definition with the owner. Link the request to a quote and then to a confirmed order using one private inquiry ID. Report qualified requests, quotes, confirmed orders and remaining capacity together. A form click alone cannot establish qualification. These are drafts and proposed definitions. No form, campaign or message was published.

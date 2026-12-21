@@ -15,6 +15,14 @@ The orchestrator owns the sequence of work and the shared decision record. Speci
 
 The repository defines the contracts between these layers. It does not implement a hosted multi-agent service or a platform-independent permissions system.
 
+## One entry point and 53 methods
+
+The [catalog](../references/playbooks.md) maps each decision to a playbook and a concrete deliverable. The [routing table](../references/routing.md) is also the source for the local reader's conditional sequences. The model chooses the decision from the brief. The reader resolves explicit identifiers and checks the files it reads. It neither sends the brief elsewhere nor dispatches agents.
+
+The repository keeps the pinned methods in [corey.zip](../references/corey.zip) with a separate [manifest](../references/corey-manifest.json). The release builder expands them into `references/corey/<id>/`, rewrites the catalog to use local links and ships a single SKILL.md. Supporting references stay next to their method. The installation can be used without a network or a separate method registry. Research requiring fresh facts still needs a suitable source.
+
+Default paths mentioned in the original playbooks map to the active client record. A single client brief replaces repeated specialist intake. Each handoff carries an output, evidence, uncertainty and next decision. Authorization remains with the account owner. A playbook cannot activate a connection, publish work, schedule a task or grant a budget.
+
 ## Separate client state
 
 The [intake and state reference](../references/intake-state.md) defines identity, brief, evidence, strategy, assets, operations, loops and learning records. Every record should carry the client ID, update time, source and status.
@@ -49,6 +57,6 @@ The assistant prepares the exact action or batch, destination, version, cost env
 
 ## Bounded improvement
 
-Each revision cycle ends when acceptance checks pass, evidence runs out, no material improvement remains, access or approval blocks progress, or three revision passes have been used. The result records unresolved gaps and the next useful action.
+Continue while a concrete improvement can be verified within scope. End when checks pass, evidence runs out, an agreed limit is reached, the same failure repeats without new evidence, or access or approval blocks the affected action. The result records unresolved gaps and the next useful action.
 
 Recurring reviews use a separate loop contract: cadence, action condition, purpose, skills, body, self-check, persistent state, stop behavior and output. A scheduler and successful test run are prerequisites for claiming that the loop is active.
