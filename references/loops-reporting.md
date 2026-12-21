@@ -1,6 +1,6 @@
 # Recurring loops and reporting
 
-Start with one weekly review and a measurement check. Add only loops with a useful decision and proven data access. Use marketing-loops skill if available. Each loop has a trigger/cadence, act condition, purpose, skills, body, self-check, persistent state/dedupe/cooldown, stop/error rules and output. Schedule only after approval and verify actual execution. Default all scheduled loops to read-only or local drafts; never publish or spend unattended under this skill. No persistent state = manual cadence, not a claimed autonomous loop.
+Start with one weekly review and a measurement check. Add only loops with a useful decision and proven data access. Use the recurring review playbook (`corey/marketing-loops/playbook.md`) and its guardrails (`corey/marketing-loops/references/loop-guardrails.md`). Each loop has a trigger/cadence, act condition, purpose, skills, body, self-check, persistent state/dedupe/cooldown, stop/error rules and output. Schedule only after approval and verify actual execution. Default all scheduled loops to read-only or local drafts; never publish or spend unattended under this skill. No persistent state = manual cadence, not a claimed autonomous loop.
 
 | Loop | Suggested check cadence | Act condition / output |
 |---|---|---|
