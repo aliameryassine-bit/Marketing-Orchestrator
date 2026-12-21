@@ -90,6 +90,13 @@ def package_files():
         catalog = catalog.replace(link, f"[{slug}](corey/{slug}/playbook.md)")
     catalog = catalog.replace(f"]({base}/LICENSE)", "](corey/LICENSE.txt)")
     files["references/playbooks.md"] = catalog.encode()
+    # Bind the localized catalog, routing rules and other runtime files to this
+    # installation. The checkout's upstream manifest stays independently reproducible.
+    lock["runtime_sha256"] = {
+        name: hashlib.sha256(files[name]).hexdigest()
+        for name in RUNTIME if name != "references/corey-manifest.json"
+    }
+    files["references/corey-manifest.json"] = (json.dumps(lock, indent=2, sort_keys=True) + "\n").encode()
     if [p for p in files if PurePosixPath(p).name.lower() == "skill.md"] != ["SKILL.md"]:
         raise ValueError("The package must have exactly one skill entry point")
     return {f"{SKILL}/{name}": body for name, body in files.items()}

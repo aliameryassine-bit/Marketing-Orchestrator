@@ -68,21 +68,76 @@ class IntegrationTests(unittest.TestCase):
                 self.assertIn("orchestrator rules", method)
                 self.assertGreater(len(method), 1000)
 
-    def test_scenario_starting_points(self):
+    def test_scenario_sequences(self):
         cases = {
-            "new-client": "product-marketing", "views-no-sales": "analytics",
-            "whatsapp-leads": "revops", "competitor-growth": "competitor-profiling",
-            "search-visibility": "seo-audit", "paid-pilot": "conversion-tracking",
-            "revenue-gap": "analytics", "landing-page": "cro", "activation": "signup",
-            "retention": "churn-prevention", "reel": "social", "launch-plan": "product-marketing",
-            "weekly-review": "analytics",
+            "new-client": "product-marketing analytics marketing-plan",
+            "views-no-sales": "analytics conversion-tracking cro offers ads",
+            "whatsapp-leads": "revops conversion-tracking sms",
+            "competitor-growth": "competitor-profiling reverse-engineer-marketing ab-testing",
+            "search-visibility": "seo-audit ai-seo content-strategy",
+            "paid-pilot": "conversion-tracking ads ad-creative ab-testing",
+            "revenue-gap": "analytics conversion-tracking attribution",
+            "landing-page": "cro copywriting copy-editing ab-testing",
+            "activation": "signup onboarding emails",
+            "retention": "churn-prevention customer-research emails",
+            "reel": "social video",
+            "launch-plan": "product-marketing offers launch",
+            "weekly-review": "analytics marketing-loops",
         }
         self.assertEqual(set(cases), set(self.reader.routes(self.lock)))
-        for key, first in cases.items():
+        for key, order in cases.items():
             with self.subTest(key=key):
                 steps = self.reader.route(self.lock, key)["conditional_steps"]
-                self.assertEqual(steps[0]["id"], first)
+                self.assertEqual([s["id"] for s in steps], order.split())
                 self.assertTrue(all((self.root / step["path"]).is_file() for step in steps))
+
+    def test_checkout_and_install_routes_open_identical_methods(self):
+        source = load_reader(ROOT)
+        lock = source.manifest()
+        # Exercise the compressed layout even when a contributor has unpacked it too.
+        with patch.object(source, "LIBRARY", self.base / "not-expanded"), ZipFile(source.SNAPSHOT) as z:
+            for key in source.routes(lock):
+                archived = source.route(lock, key)["conditional_steps"]
+                expanded = self.reader.route(self.lock, key)["conditional_steps"]
+                self.assertEqual(len(archived), len(expanded))
+                for raw, local in zip(archived, expanded):
+                    with self.subTest(key=key, method=raw["id"]):
+                        self.assertEqual(ROOT / raw["path"], source.SNAPSHOT)
+                        self.assertEqual(z.read(raw["member"]), (self.root / local["path"]).read_bytes())
+                        self.assertEqual(raw["command"], local["command"])
+                        self.assertEqual(raw["command"], "python3 scripts/playbook.py " + local["id"])
+                        self.assertNotIn("member", local)
+
+    def test_installed_route_deletion_and_reordering_are_detected(self):
+        file = self.root / "references/routing.md"
+        original = file.read_bytes()
+        lines = original.splitlines(keepends=True)
+        try:
+            for bad in (b"".join(row for row in lines if not row.startswith(b"| `new-client`")),
+                        original.replace("`cro` → `offers`".encode(), "`offers` → `cro`".encode(), 1)):
+                self.assertNotEqual(bad, original)
+                file.write_bytes(bad)
+                self.cli(self.root, "--check", status=1)
+                self.cli(self.root, "--route", "views-no-sales", status=1)
+        finally:
+            file.write_bytes(original)
+
+    def test_catalog_link_to_wrong_existing_file_is_rejected(self):
+        file = self.root / "references/playbooks.md"
+        original = file.read_bytes()
+        try:
+            file.write_bytes(original.replace(b"corey/ads/playbook.md", b"corey/social/playbook.md"))
+            self.cli(self.root, "--check", status=1)
+        finally:
+            file.write_bytes(original)
+
+    def test_runtime_covers_all_non_vendor_files(self):
+        expected = {p.relative_to(self.root).as_posix() for p in self.root.rglob("*")
+                    if p.is_file() and self.reader.LIBRARY not in p.parents
+                    and "__pycache__" not in p.parts}
+        self.assertEqual(set(self.lock["runtime_sha256"]), expected - {"references/corey-manifest.json"})
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            self.reader.check_runtime(dict(self.lock, runtime_sha256={}))
 
     def test_tracking_before_spend(self):
         steps = json.loads(self.cli(self.root, "--route", "views-no-sales"))["conditional_steps"]
