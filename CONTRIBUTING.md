@@ -16,4 +16,6 @@ Keep the agent entry point concise. Put detailed procedures in `references/` and
 
 Report bugs with the expected behavior, observed result and a minimal sanitized example. Do not post passwords, tokens or private account data in an issue.
 
-This publication includes no open-source license grant. Coordinate licensing and reuse questions with the repository owner before submitting material that requires new rights or redistribution terms.
+Run `python3 tools/build_package.py` after runtime changes, then `python3 tools/verify_package.py`. Follow the [snapshot update procedure](docs/validation.md) for imported methods. Preserve all [third-party licenses](THIRD_PARTY_NOTICES.md).
+
+The original orchestrator material has no general open-source license grant. Coordinate licensing and reuse questions with the repository owner before submitting material that requires new rights or redistribution terms.

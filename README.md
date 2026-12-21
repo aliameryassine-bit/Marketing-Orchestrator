@@ -4,156 +4,110 @@ Cloud / ChatGPT Skill
 
 [![Validate skill](https://github.com/aliameryassine-bit/Marketing-Orchestrator/actions/workflows/validate.yml/badge.svg)](https://github.com/aliameryassine-bit/Marketing-Orchestrator/actions/workflows/validate.yml)
 
-**One client brief. A coordinated marketing workflow. Decisions grounded in evidence.**
+**Turn one client brief into a marketing decision, a usable draft and a way to measure the result.**
 
-Created by [Ali Yassine](https://github.com/aliameryassine-bit).
+Created by [Ali Yassine](https://github.com/aliameryassine-bit). Version 2 includes all **53 marketing playbooks** from [Corey Haines’s Marketing Skills](https://github.com/coreyhaines31/marketingskills/tree/90606af73c0848bc7d86e011a2e305c83961e0b3/skills) at the pinned revision. The assistant reads the relevant methods on demand. One client record carries the positioning, evidence, budget and approvals across the work.
 
-Marketing Orchestrator is a reusable skill for coordinating marketing work across research, strategy, SEO, generative search visibility, competitor analysis, creative production, paid acquisition, website conversion, customer retention and reporting.
+[**Download skill.zip**](https://github.com/aliameryassine-bit/Marketing-Orchestrator/raw/refs/heads/main/skill.zip) · [Getting started](docs/getting-started.md) · [Browse 53 playbooks](references/playbooks.md) · [Example brief](docs/example-client-brief.md) · [Validation](docs/validation.md)
 
-It gives an AI assistant a shared operating process: understand the client, select relevant specialist skills, prepare concrete work, use authorized tools, verify results and carry the learning into the next cycle. Each client keeps a separate brief, evidence record, asset library and action history.
+## Start with one brief
 
-**Current scope:** a documented agent workflow with a Python action-record consistency checker. External accounts, production services and scheduled jobs must be connected and verified in the environment where the skill runs. The repository does not include an advertising API client, a scheduler, a database or preconfigured account access.
-
-[Download skill.zip](https://github.com/aliameryassine-bit/Marketing-Orchestrator/raw/refs/heads/main/skill.zip) · [Get started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Example brief](docs/example-client-brief.md) · [Validation](docs/validation.md)
-
-## What it coordinates
-
-| Workstream | Intended output | Evidence or access used when available |
-| --- | --- | --- |
-| Client onboarding and positioning | Normalized brief, audience hypotheses, offer and brand context | Approved client materials and business constraints |
-| Competitor reverse engineering | Dated competitor profiles, observable strategy timeline and testable opportunities | Public websites, visible ads, reviews and authorized research data |
-| SEO | Technical findings, page priorities, content opportunities and implementation backlog | Search Console, analytics, site inspection and optional research tools |
-| GEO / AI search visibility | Page improvements and repeatable samples of brand mentions and citations | Recorded queries, engines, dates, regions and cited URLs |
-| Paid acquisition | Campaign plan, creative tests, proposed budgets and reviewable changes | Verified platform data, conversion tracking and sales or CRM records |
-| Creative and organic social | Briefs, scripts, copy, content calendars and quality-reviewed media | Approved assets, specialist skills and available production tools |
-| Websites and conversion | Landing-page improvements, funnel diagnosis and experiments | Authorized website access, analytics and staging |
-| CRM, retention and sales | Lifecycle plans, consent-aware sequence drafts and lead-quality analysis | Authorized CRM data and customer permissions |
-| PR and authority | Research, positioning, outreach drafts and coverage analysis | Verified sources and approved claims |
-| Measurement and operations | Reconciled reports, experiment records and bounded review loops | Comparable reporting windows, durable state and a verified scheduler |
-
-The assistant chooses workstreams according to the client's bottleneck and resources. A small local business and a large ecommerce business should receive different plans.
-
-## Start with a brief
-
-Download [skill.zip](https://github.com/aliameryassine-bit/Marketing-Orchestrator/raw/refs/heads/main/skill.zip), then load its complete skill folder into a host that supports skills, or provide the files as context using that host's documented mechanism. Keep `SKILL.md`, `references/`, `scripts/` and `agents/` together. Host support and installation interfaces vary.
-
-Then use a prompt like this:
+Load the complete [skill.zip](skill.zip) in a host that supports skill folders, or extract it and provide the folder as context. Keep the directory structure intact. The download has one entry point and includes the methods, references, templates and local checks. There is no separate Corey Haines installation. You can use the Markdown workflow without Python.
 
 ```text
 Use Marketing Orchestrator for this client.
 
-Business: [name and website or social links]
-Offer and market: [what they sell, where, and to whom]
-Objective: [business result and timeframe]
-Budget: [amount, currency, and separate media/tool limits if known]
-Existing material: [brand assets, results, access and constraints]
+Business and market:
+Offer, audience and languages:
+Business outcome and deadline:
+Capacity, margins and budget if known:
+Website, existing assets, evidence and restrictions:
 
-Begin with onboarding, research and a prioritized plan.
-Use the information already supplied. Mark unknowns clearly.
-Prepare concrete drafts and approval packets for external actions.
+Use the facts already provided. Identify the biggest bottleneck.
+Give me the first usable draft, how to measure it and what needs approval.
 ```
 
-A brief can be incomplete. Research and drafting can begin while account access or commercial details are resolved. See the [complete getting-started guide](docs/getting-started.md) and [fictional client example](docs/example-client-brief.md).
+A short, informal brief works too. For a new engagement, expect a normalized brief, unknowns, readiness by channel, a prioritized plan, the first asset and a proposed measurement window. For a single decision, the assistant can go straight to the relevant work.
 
-### Expected first output
+## How it handles a decision
 
-1. A clear brief separating confirmed facts, hypotheses and missing inputs.
-2. Readiness for each relevant channel, with specific access or data gaps.
-3. Findings supported by dated evidence.
-4. A prioritized 30/60/90-day roadmap and the first concrete drafts.
-5. A measurement plan, required approvals and the next useful action.
+> Our Reel got 54,000 views. Meta shows no purchases, GA4 shows 15 purchase events and our shop recorded 8 paid orders with one full refund. Should we double the budget?
 
-## How the workflow runs
+**Hold the increase.** Seven orders remained across the shop. The number attributable to the Reel is unknown. Match unique order IDs to analytics events, check duplicates and refunds, then inspect Meta event delivery and attribution delay. If measurement is sound, investigate where buyers leave the funnel. Decide whether to test creative, change the offer or fix checkout based on that evidence.
+
+This fictional example illustrates the `views-no-sales` workflow. The assistant can finish at a measurement decision without generating an entire campaign.
+
+| Client request | First methods | Useful output |
+| --- | --- | --- |
+| Onboard a new client | Product marketing, analytics, marketing plan | Positioning, constraints, a 30/60/90-day plan and first deliverable |
+| Explain a competitor’s growth | Competitor profiling, reverse engineering | Dated timeline, rival explanations and a test the client can run |
+| Improve SEO and AI visibility | SEO audit, AI SEO, content strategy | Page backlog, technical fixes and a repeatable citation sample |
+| Turn WhatsApp leads into enrollments | Revenue operations, conversion tracking, messaging | Qualified conversations, handoff, paid-seat reconciliation and a reply draft |
+| Launch a paid pilot | Conversion tracking, ads, ad creative | Readiness gaps, creative variants, economics and an approval packet |
+| Improve a landing page | Conversion optimization, copywriting, editing | Revised section, verified proof and a measurement plan |
+| Review growth weekly | Analytics, marketing loops | Closed-window results, next decision and stopping rules |
+
+The [routing guide](references/routing.md) defines 13 common sequences. The [full catalog](references/playbooks.md) covers individual work including pricing, lifecycle, retention, partner campaigns, PR, sales enablement, app stores, image and video.
+
+## What runs locally
 
 ```mermaid
 flowchart TD
-    A["Client brief and approved context"] --> B["Research, baseline and strategy"]
-    B --> C["Relevant specialist skills"]
-    C --> D["Drafts and quality review"]
-    D --> E{"External action authorized?"}
-    E -->|No| F["Reviewable proposal and specific blocker"]
-    F --> E
-    E -->|Yes| G["Execute through a verified connector"]
-    G --> H["Read back, measure and record"]
-    H --> B
+    A["Client brief and permissions"] --> B["Choose the decision"]
+    B --> C["Read a bundled playbook"]
+    C --> D["Draft and check evidence"]
+    D --> E{"Material issue?"}
+    E -->|Yes, fixable| C
+    E -->|No| F{"External action?"}
+    F -->|No| G["Deliver the draft"]
+    F -->|Yes| H{"Exact scope approved?"}
+    H -->|No| I["Prepare approval packet"]
+    H -->|Yes| J["Verify account, execute and read back"]
+    J --> K["Measure and record learning"]
 ```
 
-The loop represents a repeatable operating process. A written schedule does not create a background service. Recurring work needs a real scheduler, persistent state, suitable permissions and a successful test run.
+- **Included** — One coordinator, 53 methods, 305 references, 63 assets and templates, three offline specialist utilities, a playbook reader and an action-record checker.
+- **Provided by the host** — Model, account connections, access to fresh evidence, creative production services, private storage and scheduling. A named provider does not imply access. Meta Muse is an optional reviewer when a suitable interface exists.
+- **Controlled by the owner** — Approved claims, permissions, spending limits and external changes. Even a paused campaign requires write approval. The checker cannot authenticate the owner or execute a campaign.
 
-Each active revision cycle has explicit stopping conditions: acceptance checks pass, evidence is exhausted, no material improvement remains, an access or approval requirement blocks progress, or three revision passes have been used. See [loops and reporting](references/loops-reporting.md).
+The revision loop checks evidence, business constraints, safety and usefulness, then fixes the highest-impact defect. It stops when the work passes, a dependency blocks progress, a limit is reached or further passes add no evidence. Recurring work needs its own authorized scheduler, persistent state and a verified test run.
 
-## Skills, connectors and responsibilities
+## Inspect the package
 
-| Component | Responsibility | Included here? |
-| --- | --- | --- |
-| Marketing Orchestrator | Sequence work, maintain context, route tasks and verify outcomes | Yes |
-| Client workspace | Store approved brand guidance, evidence and work history | Structure defined; storage supplied by the host |
-| Specialist marketing skills | Supply methods for the current marketing problem | Referenced; discovered separately |
-| Data and execution connectors | Read authorized data and carry out supported actions | No |
-| Creative production tools | Generate or edit assets where available and authorized | No |
-| Scheduler and state store | Run recurring reviews and preserve deduplication state | No |
+The following commands work from the repository root with Python 3.9 or later and the standard library. The reader also works inside the extracted skill.
 
-The [routing guide](references/routing.md) contains optional examples such as Search Console, GA4, research providers, advertising connectors and creative tools. These names do not imply that a connection is installed, that an account is accessible or that every provider supports every workflow.
+```bash
+python3 scripts/playbook.py --list
+python3 scripts/playbook.py --route views-no-sales
+python3 scripts/playbook.py --files ads
+python3 scripts/playbook.py ads references/audit-guardrails.md
+python3 scripts/playbook.py --check
+```
 
-Corey Haines' marketing skills can serve as external specialist playbooks. They are separate from this orchestrator and are not bundled in the package. Meta Muse, if available for the relevant account, can contribute a review. Direct communication between Muse and this skill has not been verified. A single authorized writer remains responsible for each advertising account.
+The reader prints the selected material and conditional steps. The assistant applies them to the brief. Source checkouts read [corey.zip](references/corey.zip) directly. The release expands its contents and points the catalog to local files. The [manifest](references/corey-manifest.json) records the source revision, individual versions and file digests.
 
-## Execution and measurement principles
-
-- **Carry valid authorization forward.** Reuse an explicit approval for the unchanged action or exact batch within its scope and validity. A revised payload, destination or spending exposure needs a new review. A strategy approval alone does not authorize an unspecified launch.
-- **Verify the client and account.** Keep client data separate and recheck the destination before writes and scheduled runs.
-- **Prepare before asking.** Present the actual proposed change, cost, destination, verification and rollback plan so the owner can make a concrete decision.
-- **Measure business outcomes.** Define the primary result, reconcile sources, use matching reporting windows and distinguish attributed revenue from profit.
-- **Keep uncertainty visible.** Competitor traffic estimates, inferred strategies and sampled AI answers remain labeled as such. Missing metrics remain missing.
-- **Verify completion.** A prepared plan, successful draft or connector listing does not prove that a live action occurred.
-
-These are instructions for an assistant and operator to follow. The included checker assists with record consistency; it does not enforce provider permissions or independently authenticate an approval.
-
-## Run the local checks
-
-The checker and tests use the Python standard library. Run from the repository root:
+## Verify or rebuild
 
 ```bash
 python3 scripts/test_gate_check.py
 python3 tools/verify_package.py
 ```
 
-The second command verifies that all 12 files in the download match the repository source and checks local documentation links. It requires Python 3.9 or later. These checks also run in GitHub Actions on changes to `main` and on pull requests.
+These checks also run in GitHub Actions. They exercise the approval rules, packaged reader, routing, file integrity and Markdown links. Run `python3 tools/build_package.py` to rebuild from reviewed source. See [validation and updates](docs/validation.md) for reproduction and limitations.
 
-To inspect an action record that you have prepared:
+**Upgrading from v1** — External action records now require the same boolean `media_spend_exposure` in the record and its approval. Recover it from the documented scope of an existing authorization. See the [execution gates](references/execution-gates.md) before checking a record with `python3 scripts/gate_check.py record.json`.
 
-```bash
-python3 scripts/gate_check.py path/to/action-record.json
-```
-
-The command returns `PASS` or `BLOCK` with specific consistency errors. `PASS` is not a permission grant and does not execute the action. Record fields and their meaning are documented in [execution gates](references/execution-gates.md).
-
-The supplied suite contains 13 test methods, including 21 failure-condition subcases in its grouped test. Those checks cover the helper's behavior. SEO audits, campaign launches, account isolation at a provider and recurring delivery still need their own real-world validation. See [validation and test scope](docs/validation.md).
-
-## Repository guide
+## Project guide
 
 | Path | Purpose |
 | --- | --- |
-| [SKILL.md](SKILL.md) | Agent entry point and operating workflow |
-| [skill.zip](skill.zip) | Complete original skill package |
-| [agents/openai.yaml](agents/openai.yaml) | Skill display metadata |
-| [references/](references/) | Intake, routing, measurement, execution, quality, templates and recurring work |
-| [scripts/gate_check.py](scripts/gate_check.py) | Local consistency check for proposed action records |
-| [scripts/test_gate_check.py](scripts/test_gate_check.py) | Automated checks for the helper |
-| [tools/verify_package.py](tools/verify_package.py) | Release/source consistency and local documentation link checks |
-| [docs/](docs/) | Human-facing setup, design, example and validation guides |
+| [SKILL.md](SKILL.md) | Entry point, decision process and output contract |
+| [Architecture](docs/architecture.md) | Client isolation, evidence, approval and execution model |
+| [References](references/) | Intake, templates, quality checks, routing, reporting and pilot scenarios |
+| [Reader](scripts/playbook.py) | Offline playbook and resource lookup |
+| [Record checker](scripts/gate_check.py) | Local validation of a proposed action |
+| [Package tools](tools/) | Source import, build and release checks |
 
-## Readiness and limitations
+Marketing Orchestrator coordinates work. Actual results, rankings, revenue, account isolation and automation require validation in the client’s environment. Start with the [pilot checklist](references/scenario-checks.md).
 
-The operating design is ready to adapt to a client. Live execution readiness is assessed separately for each channel.
-
-The first pilot should verify correct account access, reconcile a known reporting period, test tracking where applicable, review one bounded change and confirm the result. Add scheduled reviews after confirming state persistence and error handling. The [pilot checklist](references/scenario-checks.md) defines those checks.
-
-Campaign results, rankings and AI citations are not guaranteed. Paid services and media generation may require separate subscriptions or credits. Provider capabilities, geography, account permissions and host support must be checked when used.
-
-## Project information
-
-- [Contributing](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
-- [Third-party references and usage rights](THIRD_PARTY_NOTICES.md)
-
-Maintained by **Ali Yassine**. See [usage rights and third-party acknowledgments](THIRD_PARTY_NOTICES.md) before reuse. This project is not affiliated with or endorsed by the named providers.
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Usage rights and third-party acknowledgments](THIRD_PARTY_NOTICES.md)
