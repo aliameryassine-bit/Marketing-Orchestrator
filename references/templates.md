@@ -24,3 +24,13 @@ Client ID | loop ID | scheduler ID | cadence/timezone | last successful closed w
 
 ## Approval packet
 Action and business rationale; exact destination and version; current and proposed state; cost/currency and remaining cap; claims/rights/tracking status; expected outcome and uncertainty; verification/rollback; approve or reject. Do not interpret silence as approval.
+
+## Handoff between methods
+
+Client ID and brief version | decision and constraint | method and version actually read | source, date and coverage | finding or hypothesis | draft or decision | open dependency | owner and next check
+
+Record this once per material decision. Surface the method to the user when it clarifies a recommendation or limitation. Keep internal routing details out of customer-facing copy.
+
+## Revision log
+
+Deliverable and acceptance criteria | defect or conflicting evidence | change made | verification and regression check | remaining uncertainty | stop reason

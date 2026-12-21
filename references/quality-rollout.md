@@ -17,3 +17,9 @@ Phase 3: evaluate against pre-agreed metrics after sufficient data and conversio
 
 ## Definition of done
 Design-ready: intake, routing, state, gates, measurement, failure handling and acceptance tests exist. Client-ready: brief and identity verified, relevant assets/permissions known, baseline and strategy approved. Execution-ready per channel: tracking and QA passed, write permissions verified, exact action approved, rollback and verification plan in place. Live-verified: actual action and readback recorded. Monitoring-verified: scheduled test succeeded with state and dedupe. Do not collapse these into one status.
+
+## Review a recommendation before expanding the work
+
+Write down the decision, the strongest competing explanation and the observation that would distinguish them. Check the client record for prior tests and conflicts. A missing denominator, an immature cohort, a tracking failure or a budget outside the approved window can reverse the recommendation. Correct the affected claim and recompute dependent figures before polishing copy. Keep the last passing version if a revision introduces a regression.
+
+For a proposed test, specify one change, the control, the business metric, a guardrail, the review date or required volume and a rule for stopping or expanding. If volume is too low, use a small qualitative check and label its limits. A review may end with a decision to hold.

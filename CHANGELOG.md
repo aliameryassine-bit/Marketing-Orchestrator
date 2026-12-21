@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0 — 2026-12-21
+
+- Integrated 53 Corey Haines marketing playbooks, 305 references, 63 assets and three local utilities in the standalone package. Included the MIT license and a pinned source manifest.
+- Added a searchable catalog, 13 decision sequences, scoped handoffs and a standard-library reader that works from the repository or the installed folder.
+- Added sales reconciliation, WhatsApp conversion stages, capacity checks and an evidence-based revision loop.
+- Added a reproducible offline build and tests for every method, route and packaged file.
+- **Record format change** — external approvals must explicitly match `media_spend_exposure`. Reject ambiguous money strings and expiry dates, duplicate keys, invalid payloads and paid exposure under read or draft.
+
+See [migration and checks](references/execution-gates.md) and [validation](docs/validation.md). This update does not establish account access or launch campaigns.
+
 ## 1.0.0 — 2026-12-21
 
 Initial documented publication of Marketing Orchestrator.

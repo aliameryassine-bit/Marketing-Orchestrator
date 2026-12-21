@@ -19,3 +19,14 @@ Verify conversion fires on confirmed success, deduplicates browser/server events
 
 ## Experiment discipline
 Record hypothesis, primary metric, guardrails, comparison/control, audience, sample requirement or uncertainty, duration, conversion lag, budget cap, stop rule, owner and decision rule before launch. Avoid repeated peeking and overlapping changes; use platform learning considerations, seasonality and sample adequacy. Distinguish directional observations from causal results. Do not declare a winner from a few conversions. For low-volume clients, extend observation or use qualitative evidence and smaller reversible tests. Track null/negative results as well as wins.
+
+## Diagnose the first reliable loss
+
+| Symptom | First comparison | Decision |
+| --- | --- | --- |
+| Many views, no attributed sales | Compare paid orders and refunds to unique purchase IDs, then to delivered and attributed events. Align timezone, channel scope and reporting delay. | Confirm consent, success-only firing, event IDs and deduplication. Hold spend increases while counts disagree. |
+| Verified sales gap | Compare qualified impressions, outbound clicks, loaded sessions, product views, carts, checkout starts, payments and retained orders. Use matched cohorts at each step. | Check the first material loss against a suitable baseline. Inspect traffic quality, page friction, price, shipping or payment errors at that step. |
+| WhatsApp clicks without enrollments | Separate click, distinct conversation, qualification, deposit, paid seat, cancellation and refund. Reconcile with the roster. | Confirm what reserves a seat and the capacity left. Avoid collecting money for unconfirmed capacity. |
+| More leads than sales can handle | Compare qualified lead volume to response time, acceptance rate and fulfillment capacity. | Fix routing or capacity before recommending more volume. |
+
+For a one-order business, break-even acquisition cost starts from net revenue per retained order less non-media variable costs, including expected losses. For qualified leads, use contribution per won customer times a mature qualified-to-won rate, less incremental lead-handling costs. Reserve the required profit before setting a target. If margin, cohort quality or attribution is missing, show the formula and missing terms. Never divide spend by all business orders and label the result campaign CPA.

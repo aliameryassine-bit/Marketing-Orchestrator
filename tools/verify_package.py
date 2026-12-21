@@ -1,80 +1,61 @@
 #!/usr/bin/env python3
-"""Verify the published skill archive against source and check local Markdown links.
-
-This checks release consistency. It does not install the skill or test live accounts.
-Run from any directory: python3 tools/verify_package.py
-"""
+"""Check repository links, compare every release file and exercise the offline reader."""
+import posixpath
 import re
+import subprocess
 import sys
-import zipfile
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 from urllib.parse import unquote, urlsplit
+from zipfile import BadZipFile
+
+from build_package import ROOT, SKILL, package_files, read_zip
 
 
-ROOT = Path(__file__).resolve().parents[1]
-SKILL_NAME = "marketing-orchestrator"
-SKILL_DIRS = ("agents", "references", "scripts")
-
-
-def main():
-    errors = []
-    expected = {"SKILL.md": ROOT / "SKILL.md"}
-    for folder in SKILL_DIRS:
-        for path in (ROOT / folder).rglob("*"):
-            if path.is_file() and "__pycache__" not in path.parts and path.suffix not in {".pyc", ".pyo"}:
-                expected[path.relative_to(ROOT).as_posix()] = path
-
-    try:
-        with zipfile.ZipFile(ROOT / "skill.zip") as archive:
-            bad = archive.testzip()
-            if bad:
-                errors.append("Archive integrity check failed: " + bad)
-            contents = {}
-            for entry in archive.infolist():
-                if entry.is_dir():
-                    continue
-                name = PurePosixPath(entry.filename)
-                if name.is_absolute() or ".." in name.parts or name.parts[0] != SKILL_NAME:
-                    errors.append("Unexpected archive path: " + entry.filename)
-                    continue
-                relative = PurePosixPath(*name.parts[1:]).as_posix()
-                if relative in contents:
-                    errors.append("Duplicate archive entry: " + relative)
-                contents[relative] = entry
-            if set(contents) != set(expected):
-                for missing in sorted(set(expected) - set(contents)):
-                    errors.append("Missing from archive: " + missing)
-                for extra in sorted(set(contents) - set(expected)):
-                    errors.append("Unexpected in archive: " + extra)
-            for name in sorted(set(contents) & set(expected)):
-                if archive.read(contents[name]) != expected[name].read_bytes():
-                    errors.append("Archive/source mismatch: " + name)
-    except (OSError, zipfile.BadZipFile) as exc:
-        errors.append(str(exc))
-
-    link_count = 0
-    markdown_files = sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts)
-    for path in markdown_files:
-        # Links in prose only; fenced examples may intentionally contain placeholders.
-        source = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)
-        for target in re.findall(r"!?\[[^\]]*\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)", source):
+def links(files):
+    targets = set(files)
+    targets.update(str(parent) for name in files for parent in PurePosixPath(name).parents)
+    count = 0
+    for name, body in files.items():
+        if not name.endswith(".md"):
+            continue
+        source = re.sub(r"`{3}.*?`{3}", "", body.decode("utf-8"), flags=re.S)
+        for target in re.findall(r'!?\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)', source):
             parts = urlsplit(target.strip("<>"))
             if parts.scheme or parts.netloc or not parts.path:
                 continue
-            link_count += 1
-            resolved = (path.parent / unquote(parts.path)).resolve()
-            if not resolved.is_relative_to(ROOT) or not resolved.exists():
-                errors.append(f"Broken local link in {path.relative_to(ROOT)}: {target}")
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(parts.path)))
+            if path not in targets:
+                raise ValueError(f"Broken local link in {name}: {target}")
+            count += 1
+    return count
 
-    if errors:
-        for error in errors:
-            print("FAIL: " + error, file=sys.stderr)
-        return 1
-    print(f"PASS: {len(expected)} packaged files match source byte for byte.")
-    print(f"PASS: {link_count} local Markdown links resolve across {len(markdown_files)} documents.")
-    print("Live account access, authorization and marketing outcomes are outside this check.")
+
+def main():
+    release = read_zip(ROOT / "skill.zip")
+    expected = package_files()
+    if set(expected) != set(release):
+        raise ValueError(f"Package inventory differs: {sorted(set(expected) ^ set(release))[:5]}")
+    for name, body in expected.items():
+        if body != release[name]:
+            raise ValueError(f"Archive/source mismatch: {name}")
+    repository = {}
+    for p in ROOT.rglob("*"):
+        if (p.is_file() and not p.is_symlink() and ".git" not in p.parts
+                and not (ROOT / "references/corey") in p.parents):
+            repository[p.relative_to(ROOT).as_posix()] = p.read_bytes() if p.suffix == ".md" else b""
+    installed = {name.removeprefix(SKILL + "/"): body for name, body in release.items()}
+    print(f"PASS: {len(release)} packaged files match the offline build.")
+    print(f"PASS: {links(repository)} repository and {links(installed)} packaged Markdown links resolve.")
+    result = subprocess.run([sys.executable, "-B", str(ROOT / "tools/test_integration.py")])
+    if result.returncode:
+        return result.returncode
+    print("No marketing accounts, external approvals or campaign outcomes were tested.")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError, BadZipFile) as exc:
+        print("FAIL:", exc, file=sys.stderr)
+        raise SystemExit(1)

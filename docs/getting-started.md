@@ -4,9 +4,19 @@ Marketing Orchestrator supplies a repeatable process for an AI assistant. Your h
 
 ## 1. Load the complete skill
 
-Keep the agent files together: `SKILL.md`, `agents/`, `references/` and `scripts/`. Use your host's documented skill-loading or context-loading mechanism. Availability and installation interfaces vary by host and account.
+Download [skill.zip](../skill.zip) and keep `SKILL.md`, `agents/`, `references/` and `scripts/` together. The release includes the full [Corey Haines catalog](../references/playbooks.md) with local links. It needs no separate specialist installation. Use your host's documented skill-loading or context-loading mechanism. Availability and installation interfaces vary by host and account.
 
-The Markdown instructions can guide work even when Python execution is unavailable. The Python helper adds a local consistency check; it is optional to the reasoning workflow and cannot replace real permissions or approval evidence.
+For a repository checkout, the [reader](../scripts/playbook.py) can use the compressed snapshot directly. With no Python, extract `references/corey.zip` into `references/` to create `references/corey/<id>/playbook.md`, or use the ready-made download. Never upload the dependency archive as the main skill.
+
+Try a short offline check in the extracted skill.
+
+```text
+Use Marketing Orchestrator. A fictional shop recorded eight paid orders
+and one full refund. GA4 reports fifteen purchase events in the same
+period. Should we increase ad spend? Use the provided evidence only.
+```
+
+Look for a request to reconcile unique IDs, refunds and event delivery before scaling. Seven retained orders across the shop do not establish ad performance. The reader is optional. Its checks cannot authenticate an approval or verify a live account.
 
 The `docs/` directory, README and project notes explain the repository to people. They are not required in the agent's working context.
 

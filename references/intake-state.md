@@ -28,3 +28,11 @@ Never place private client material into a shared agency-wide reference without 
 
 ## Readiness states
 Use per channel: DRAFT_ONLY, READ_READY, WRITE_BLOCKED, APPROVAL_PENDING, EXECUTION_VERIFIED, MONITORING_VERIFIED. Mark NOT_APPLICABLE if irrelevant. A discovered connector is not READ_READY. A read test must return the correct client ID and a known sample; a write test must be authorized and read back. Monitoring requires an actual scheduled test run and durable state/deduplication. Never mark the whole agency live because one channel is ready.
+
+## Use one brief across the bundled playbooks
+
+Map the active client record into the product-marketing context in memory. Carry product, audience, customer language, alternatives, differentiators, approved proof, voice, offer, economics, paid limits, hard restrictions and prior tests. Attach a source, date and status to each material fact. Leave unsupplied fields unknown. Keep hypotheses out of approved copy.
+
+An authorized client-specific product-marketing document can supply these fields after ownership and scope are verified. Resolve references to default files, brand folders, previous plans and learning logs against that one record only. If a folder or file cannot be tied to the active client, skip it. On a client switch, discard the previous working context, approvals and account selection before resuming.
+
+Increment the brief version on substantive changes. Log the changed assumption, source and affected work. Revisit only dependent decisions, invalidate approvals whose scope or payload changed, and preserve the original history. A specialist receives the smallest relevant excerpt, never a shared agency file.
