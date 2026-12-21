@@ -10,7 +10,7 @@
 
 ## Common sequences
 
-Read left to right, conditionally. Each row is a sequence of possible steps. Skip resolved steps. After a blocking finding, continue any independent drafting. Use `python3 scripts/playbook.py --route views-no-sales` from the package root for one row and its paths. Python is optional.
+Read left to right, conditionally. Each row is a sequence of possible steps. Skip resolved steps. After a blocking finding, continue any independent drafting. Use `python3 scripts/playbook.py --route views-no-sales` from the package root for the decision rule and a working command for each method. In an installed folder the path points directly to the file. In a checkout, the path and member identify the archive and the entry inside it. Python is optional.
 
 | Request | Methods in decision order | Decision rule |
 | --- | --- | --- |
@@ -19,13 +19,13 @@ Read left to right, conditionally. Each row is a sequence of possible steps. Ski
 | `whatsapp-leads` | `revops` → `conversion-tracking` → `sms` | Distinguish click, conversation, qualified inquiry and confirmed sale. Assign follow-up and verify permission before contact. |
 | `competitor-growth` | `competitor-profiling` → `reverse-engineer-marketing` → `ab-testing` | Build a dated timeline only when the question asks about change. Test a transferable idea without inferring private results. |
 | `search-visibility` | `seo-audit` → `ai-seo` → `content-strategy` | Check crawl and index evidence first. Separate organic ranking from sampled AI citations, then prioritize one shared page backlog. |
-| `paid-pilot` | `conversion-tracking` → `ads` → `ad-creative` → `ab-testing` | Check confirmed outcomes, economic limits and audience fit. Draft a bounded test. Separate staging, launch and spending authorization. |
+| `paid-pilot` | `conversion-tracking` → `ads` → `ad-creative` → `ab-testing` | Check confirmed outcomes, available inventory and contribution. Keep the pilot within the economic ceiling. Define stop conditions and who can act. Separate staging, launch and spending authorization. |
 | `revenue-gap` | `analytics` → `conversion-tracking` → `attribution` | Match order IDs, currency, dates, refunds and lag. Explain overlap and keep unresolved credit unassigned. |
 | `landing-page` | `cro` → `copywriting` → `copy-editing` → `ab-testing` | Locate friction first. Change only the affected section. Preserve proof and define one outcome. |
 | `activation` | `signup` → `onboarding` → `emails` | Start at the failing stage. Separate registration from first value and use mature cohorts. |
 | `retention` | `churn-prevention` → `customer-research` → `emails` | Split voluntary loss from payment failure. Respect opt-outs, identify a save action and measure retained customers. |
 | `reel` | `social` → `video` | For organic video, map the hook to one audience action. For a paid Reel start with ad-creative instead of social. Verify rights, captions and the actual export when produced. |
-| `launch-plan` | `product-marketing` → `offers` → `launch` | Check audience and offer proof before proposing milestones, dependencies and rollback. |
+| `launch-plan` | `product-marketing` → `offers` → `launch` | Separate invitations, orders and recurring commitments. Compare demand with capacity after existing commitments. Check price, checkout, oversell protection and rollback before opening sales. |
 | `weekly-review` | `analytics` → `marketing-loops` | Reconcile a closed period. Use a manual checklist until the scheduler, permission, persistent state and deduplication are verified. |
 
 For a current snapshot use `competitor-profiling`. For a buyer-facing comparison use `competitors`. For a change over time use `reverse-engineer-marketing`. For an opt-in sequence use `emails`. For a targeted outbound draft use `cold-email`. Choose `pricing` for what to charge and `offers` for what the customer gets.

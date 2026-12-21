@@ -84,7 +84,7 @@ python3 scripts/playbook.py ads references/audit-guardrails.md
 python3 scripts/playbook.py --check
 ```
 
-The reader prints the selected material and conditional steps. The assistant applies them to the brief. Source checkouts read [corey.zip](references/corey.zip) directly. The release expands its contents and points the catalog to local files. The [manifest](references/corey-manifest.json) records the source revision, individual versions and file digests.
+Each step returned by `--route` includes a command to read that playbook. In a checkout, the reader opens [corey.zip](references/corey.zip) directly. In the download, the catalog and reader point to individual local files. Run `--check` inside the extracted folder to verify the playbooks, routing instructions and supporting files against the packaged manifest.
 
 ## Verify or rebuild
 

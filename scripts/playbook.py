@@ -25,6 +25,22 @@ def manifest():
     return data
 
 
+def check_runtime(data, name=None):
+    """Verify installed routing and entry files before relying on them."""
+    digests = data.get("runtime_sha256")
+    if digests is None and SNAPSHOT.is_file():
+        return  # A source checkout is verified by tools/verify_package.py.
+    required = {"SKILL.md", "references/playbooks.md", "references/routing.md", "scripts/playbook.py"}
+    if not isinstance(digests, dict) or not required.issubset(digests):
+        raise ValueError("Incomplete installed runtime manifest")
+    root = REFS.parent
+    for key in [name] if name else digests:
+        path = root / key
+        if (not path.is_relative_to(root) or path.resolve() != path or not path.is_file()
+                or hashlib.sha256(path.read_bytes()).hexdigest() != digests[key]):
+            raise ValueError(f"Missing, redirected or changed runtime file: {key}")
+
+
 def read_checked(data, name):
     """Match the exact locked path, including case, before opening anything."""
     parts = PurePosixPath(name)
@@ -57,6 +73,7 @@ def read_method(data, slug, resource="playbook.md"):
 
 def routes(data):
     """The human-readable Markdown table is also the command-line route index."""
+    check_runtime(data, "references/routing.md")
     result = {}
     for line in (REFS / "routing.md").read_text(encoding="utf-8").splitlines():
         if not line.startswith("| `"):
@@ -80,13 +97,20 @@ def route(data, key):
     steps = []
     for slug in index[key]["steps"]:
         read_method(data, slug)
-        steps.append({"id": slug, "version": data["versions"][slug],
-                      "path": f"references/corey/{slug}/playbook.md"})
+        step = {"id": slug, "version": data["versions"][slug],
+                "command": f"python3 scripts/playbook.py {slug}"}
+        member = f"corey/{slug}/playbook.md"
+        if LIBRARY.is_dir():
+            step["path"] = "references/" + member
+        else:
+            step.update(path="references/corey.zip", member=member)
+        steps.append(step)
     return {"route": key, "decision": index[key]["decision"], "conditional_steps": steps,
             "scope": "Read only the steps you need. No authorization or action is implied."}
 
 
 def verify(data):
+    check_runtime(data)
     if LIBRARY.exists():
         files = {path.relative_to(LIBRARY).as_posix() for path in LIBRARY.rglob("*")
                  if path.is_file() and "__pycache__" not in path.parts}
@@ -104,18 +128,26 @@ def verify(data):
     for name in sorted(data["sha256"]):
         read_checked(data, name)
     catalog = (REFS / "playbooks.md").read_text(encoding="utf-8")
-    slugs = re.findall(r"^\| \[([a-z0-9-]+)\]\(", catalog, flags=re.M)
+    entries = re.findall(r"^\| \[([a-z0-9-]+)\]\(([^)]+)\)", catalog, flags=re.M)
+    slugs = [slug for slug, _ in entries]
     paths = sorted(name.split("/")[0] for name in files if name.endswith("/playbook.md"))
     if sorted(slugs) != paths or paths != sorted(data["versions"]):
         raise ValueError("Each method needs one catalog link and one version")
-    for slug in paths:
+    for slug, target in entries:
+        local = f"corey/{slug}/playbook.md"
+        upstream = f"{SOURCE}/blob/{data['revision']}/skills/{slug}/SKILL.md"
+        if target != (local if "runtime_sha256" in data else upstream):
+            raise ValueError(f"Incorrect catalog destination for {slug}")
         method = read_method(data, slug)
         if not method.startswith(f"> Corey Haines · {slug} v{data['versions'][slug]} ·"):
             raise ValueError(f"Missing or stale attribution for {slug}")
     index = routes(data)
     for key in index:
         route(data, key)
-    return f"PASS: {len(paths)} methods, {len(index)} routes, {len(data['sha256'])} verified files."
+    checked = f"{len(data['sha256'])} library files"
+    if "runtime_sha256" in data:
+        checked += f" and {len(data['runtime_sha256'])} runtime files"
+    return f"PASS: {len(paths)} methods, {len(index)} routes, {checked} verified."
 
 
 def main():

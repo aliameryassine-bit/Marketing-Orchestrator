@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-12-22
+
+- Fixed route paths in a source checkout. Every step now includes a command that works from either layout.
+- Added integrity checks for the installed workflow, catalog and supporting files. The tests cover all 13 sequences in order, deleted steps, changed destinations and agreement between the checkout and the download.
+- Clarified how to handle ambiguous goals, committed capacity, maximum affordable ad spend and overlapping attribution. Added [ten fictional briefs](docs/validation.md#review-a-brief) for repeatable review.
+
 ## 2.0.0 — 2026-12-21
 
 - Integrated 53 Corey Haines marketing playbooks, 305 references, 63 assets and three local utilities in the standalone package. Included the MIT license and a pinned source manifest.

@@ -30,3 +30,13 @@ Record hypothesis, primary metric, guardrails, comparison/control, audience, sam
 | More leads than sales can handle | Compare qualified lead volume to response time, acceptance rate and fulfillment capacity. | Fix routing or capacity before recommending more volume. |
 
 For a one-order business, break-even acquisition cost starts from net revenue per retained order less non-media variable costs, including expected losses. For qualified leads, use contribution per won customer times a mature qualified-to-won rate, less incremental lead-handling costs. Reserve the required profit before setting a target. If margin, cohort quality or attribution is missing, show the formula and missing terms. Never divide spend by all business orders and label the result campaign CPA.
+
+## Capacity and profit before growth
+
+Define the period and units before comparing targets. Subtract reserved inventory, committed renewals and the agreed operating buffer once. If each retained order uses one unit, available units × contribution per unit is an optimistic upper bound on the contribution available for media. Existing organic demand, returns, additional costs and required profit reduce the feasible test cap. This ceiling never authorizes spend.
+
+For example, 40 remaining units at $12 contribution before ads can cover at most $480 of media. A $600 plan loses at least $120 on that stock, even if every sale is incremental. Confirm whether repeat orders or replenishment are in the decision window before relying on them.
+
+For a 60-person target with 30 weekly slots, ask which unit matters only if needed for a binding decision. Sixty invitations may fit a staggered launch. Sixty weekly subscribers require at least 30 more slots even before renewals and buffers. Show both cases, keep a capacity-safe draft moving, and verify limits before accepting payment. A waitlist is a separate outcome.
+
+For channel overlap, compute a union only when records are distinct within each source and overlap is complete. If 25 and 23 order claims have 12 confirmed shared IDs, the union has at most 36 distinct IDs. With incomplete matching, the remaining gap to store sales is unresolved. Report monetary differences only with compatible order values and refund treatment.
